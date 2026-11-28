@@ -4,3 +4,9 @@ env.sh
 deploy.sh
 maven-deploy.sh
 TODO.md
+gestion-qrcode/.venv
+gestion-qrcode/CDN
+gestion-qrcode/node_modules
+gestion-qrcode/requirements.txt
+gestion-qrcode/package-lock.json
+gestion-qrcode/qrcode.py

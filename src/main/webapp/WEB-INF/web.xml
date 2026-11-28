@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+    <display-name>Application WEB affichant HelloWorld</display-name>
+    <servlet>
+        <servlet-name>RouteServlet</servlet-name>
+        <servlet-class>route.RouteServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+
+        <init-param>
+            <param-name>authentification-name</param-name>
+            <param-value>authentification-value</param-value>
+            <description>Nom de la variable auth dans session</description>
+        </init-param>
+
+        <init-param>
+            <param-name>role-name</param-name>
+            <param-value>role-value</param-value>
+            <description>Nom de la variable role dans session</description>
+        </init-param>
+
+    </servlet>
+
+    <context-param>
+        <param-name>scanController</param-name>
+        <param-value>controller;service</param-value>
+        <description>Les packages a scanner</description>
+    </context-param>
+
+    <context-param>
+        <param-name>projectName</param-name>
+        <param-value>Sante</param-value>
+        <description>Nom du projet</description>
+    </context-param>
+
+    <context-param>
+        <param-name>prefixe</param-name>
+        <param-value>/WEB-INF/</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>suffixe</param-name>
+        <param-value>.jsp</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>/WEB-INF/applicationContext.xml</param-value>
+    </context-param>
+
+    <listener>
+        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+    </listener>
+
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>*.css</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>RouteServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+</web-app>

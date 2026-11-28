@@ -1,0 +1,6 @@
+target/
+build/
+env.sh
+deploy.sh
+maven-deploy.sh
+TODO.md

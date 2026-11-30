@@ -37,6 +37,12 @@
                             <p><strong>Date de naissance :</strong>
                                 <%= dateNaissance %>
                             </p>
+                            <% if (imageQR !=null && !imageQR.equals("")) { %>
+                                <img class="qr-code" src="<%= imageQR %>" alt="QR code du patient non généré">
+                            <% } else { %>
+                                <p class="empty-state">QR Code non généré</p>
+                            <% } %>
+
                         </div>
                         <div class="actions details-actions">
                             <a class="button button-secondary" href="<%= contextPath %>/patients">Retour à

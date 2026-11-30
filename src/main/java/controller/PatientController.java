@@ -92,4 +92,10 @@ public class PatientController {
     public List<Patient> getAll() {
         return this.patientService.findAll();
     }
+
+    @WebAPI
+    @UrlMapping(url = "/api/patient")
+    public Patient apiPatientById(Long id) {
+        return this.patientService.find(id);
+    }
 }

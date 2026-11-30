@@ -36,21 +36,9 @@ public class PatientService {
 
     public String sourceQRCode(Long id) {
         // a mettre dans app.properties
-        String path = "/usr/local/CDN/patients/" + id + "/qrcode/";
-        System.out.println("Path : " + path);
-        Path dir = Paths.get(path);
-
-        if (Files.exists(dir)) {
-            File file = new File(path + id + "_qrcode.jpeg");
-            System.out.println("Nom fichier : " + file.getName());
-
-            if (file.exists()) {
-                System.out.println("Fichier existe : " + file.getName());
-                String retour = path + file.getName();
-                return retour;
-            }
-        }
-        return "";
+        String path = "http://localhost:77/patients/" + id + "/qrcode/" + id + "_qrcode.jpeg";
+        
+        return path;
     }
 
 }

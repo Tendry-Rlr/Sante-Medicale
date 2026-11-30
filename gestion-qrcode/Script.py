@@ -5,17 +5,17 @@ from pathlib import Path
 import io
 from PIL import Image
 
-def prefixeNomFichier():
-    prefixFileName = "http://localhost:77/patients/"
-    return prefixFileName
+def prefixeNomFichier(virtualhost):
+    # prefixFileName = "http://localhost:77/patients/"
+    return virtualhost
 
-def generateQRCODE(url, cdn):
+def generateQRCODE(url, cdn, virtualhost):
     try:
         reponse = requests.get(url)
         data = reponse.json()
         # print(data)
             
-        prefixe = prefixeNomFichier()
+        prefixe = prefixeNomFichier(virtualhost)
 
         for patient in data:
             idPatientStr = str(patient.get("id"))
@@ -24,22 +24,20 @@ def generateQRCODE(url, cdn):
             
             if not existQRCODE(path=path):
                 fileName = prefixe + idPatientStr
-                # print(fileName)
+                print(f"Filename : {fileName}")
                 
                 output_dir = Path(path + "/qrcode")
                 print(output_dir)
-                
-                payload = f"{fileName}"
-                
-                # nom du fichier
+                                
+                # nom du fichier qrcode
                 output_path = output_dir / f"{idPatientStr}_qrcode.jpeg"
                 
                 buffer = io.BytesIO()
                 
                 # generer le QR code
-                contenu = ""
+                contenu = fileName
                 qrcode = segno.make_qr(contenu)
-                qrcode.save(buffer, kind = "png")
+                qrcode.save(buffer, kind = "png", scale=15, border=1)
                 
                 buffer.seek(0)
                 
@@ -67,5 +65,6 @@ def existQRCODE(path):
 url = "http://localhost:8080/Sante/api/patients"
 # cdnPath = "CDN/patients/"
 cdnPath = "/usr/local/CDN/patients/"
+virualhost = "http://localhost:77/patients/"
 
-generateQRCODE(url=url, cdn=cdnPath)
+generateQRCODE(url=url, cdn=cdnPath, virtualhost=virualhost)

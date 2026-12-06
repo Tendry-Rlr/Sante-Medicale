@@ -1,6 +1,8 @@
 package controller;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.TimeoutException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.context.support.SpringBeanAutowiringSupport;
@@ -70,6 +72,14 @@ public class PatientController {
         p.setGenre(patientDTO.getGenre());
 
         this.patientService.save(p);
+
+        // envoyer le message
+        try {
+            p.afficher();
+            patientService.sendMessage("hello", "Hello World depuis JAVA");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return "redirect:/patients";
     }
 

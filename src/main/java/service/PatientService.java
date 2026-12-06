@@ -1,13 +1,17 @@
 package service;
 
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeoutException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.rabbitmq.client.Channel;
+import com.rabbitmq.client.Connection;
+import com.rabbitmq.client.ConnectionFactory;
+
 import modele.Patient;
 import repository.PatientRepository;
 
@@ -37,8 +41,20 @@ public class PatientService {
     public String sourceQRCode(Long id) {
         // a mettre dans app.properties
         String path = "http://localhost:77/patients/" + id + "/qrcode/" + id + "_qrcode.jpeg";
-        
+
         return path;
+    }
+
+    public void sendMessage(String queueName, String message) throws IOException, TimeoutException {
+        ConnectionFactory factory = new ConnectionFactory();
+        factory.setHost("localhost");
+        try (Connection connection = factory.newConnection();
+                Channel channel = connection.createChannel()) {
+            Map<String, Object> args = Map.of("x-queue-type", "quorum");
+            channel.queueDeclare(queueName, true, false, false, args);
+            channel.basicPublish("", queueName, null, message.getBytes());
+            System.out.println(" [x] Sent '" + message + "'");
+        }
     }
 
 }

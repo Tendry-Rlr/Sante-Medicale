@@ -15,7 +15,7 @@ def main():
     channel.queue_declare(queue='hello', durable=True, arguments={'x-queue-type': 'quorum'})
 
     def callback(ch, method, properties, body):
-        print(f" [x] Received {body}")
+        print(f" [x] Received {body.decode('utf-8')}", flush=True)
         subprocess.run([sys.executable, str(QR_SCRIPT)], check=True)
         ch.basic_ack(delivery_tag=method.delivery_tag)
 

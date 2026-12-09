@@ -2,6 +2,7 @@ package controller;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Properties;
 import java.util.concurrent.TimeoutException;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import annotation.controller.WebAPI;
 import dto.PatientDTO;
 import modele.Patient;
 import service.PatientService;
+import service.PropertiesService;
 import tools.ModelAndView;
 
 @FrontController
@@ -71,12 +73,16 @@ public class PatientController {
         p.setDateNaissance(java.sql.Date.valueOf(patientDTO.getDateNaissance()));
         p.setGenre(patientDTO.getGenre());
 
-        this.patientService.save(p);
+        Patient nouveau = this.patientService.save(p);
 
         // envoyer le message
         try {
             p.afficher();
-            patientService.sendMessage("hello", "Hello World depuis JAVA");
+            String adresse = PropertiesService.getProperty("adresse"),
+                queueName = PropertiesService.getProperty("patientQueue");
+            System.out.println("adresse : " + adresse + ", queue : " + queueName);
+
+            patientService.sendMessage(adresse, queueName, nouveau.getId().toString());
         } catch (Exception e) {
             e.printStackTrace();
         }

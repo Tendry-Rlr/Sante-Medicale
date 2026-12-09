@@ -24,8 +24,8 @@ public class PatientService {
         return patientRepository.findAll();
     }
 
-    public void save(Patient p) {
-        this.patientRepository.save(p);
+    public Patient save(Patient p) {
+        return this.patientRepository.save(p);
     }
 
     public void remove(Long id) {
@@ -41,13 +41,12 @@ public class PatientService {
     public String sourceQRCode(Long id) {
         // a mettre dans app.properties
         String path = "http://localhost:77/patients/" + id + "/qrcode/" + id + "_qrcode.jpeg";
-
         return path;
     }
 
-    public void sendMessage(String queueName, String message) throws IOException, TimeoutException {
+    public void sendMessage(String adresse, String queueName, String message) throws IOException, TimeoutException {
         ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost("localhost");
+        factory.setHost(adresse);
         try (Connection connection = factory.newConnection();
                 Channel channel = connection.createChannel()) {
             Map<String, Object> args = Map.of("x-queue-type", "quorum");
@@ -56,5 +55,4 @@ public class PatientService {
             System.out.println(" [x] Sent '" + message + "'");
         }
     }
-
 }

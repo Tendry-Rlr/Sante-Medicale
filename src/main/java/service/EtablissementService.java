@@ -16,4 +16,8 @@ public class EtablissementService {
     public List<Etablissement> getAll() {
         return etablissementRepository.findAll();
     }
+
+    public Etablissement findById(Long id) {
+        return this.etablissementRepository.findById(id).orElse(null);
+    }
 }

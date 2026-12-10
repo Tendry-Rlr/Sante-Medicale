@@ -17,4 +17,7 @@ public class MedicamentService {
         return medicamentRepository.findAll();
     }
 
+    public Medicament findById(Long id) {
+        return this.medicamentRepository.findById(id).orElse(null);
+    }
 }

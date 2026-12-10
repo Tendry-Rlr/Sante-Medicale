@@ -16,4 +16,8 @@ public class PosologieService {
     public List<Posologie> getAll() {
         return peolPosologieRepository.findAll();
     }
+
+    public Posologie findById(Long id) {
+        return this.peolPosologieRepository.findById(id).orElse(null);
+    }
 }

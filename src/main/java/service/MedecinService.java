@@ -16,4 +16,8 @@ public class MedecinService {
     public List<Medecin> getAll(){
         return medecinRepository.findAll();
     }
+
+    public Medecin findById(Long id) {
+        return this.medecinRepository.findById(id).orElse(null);
+    }
 }

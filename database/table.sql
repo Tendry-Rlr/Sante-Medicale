@@ -46,5 +46,9 @@ create table consultation (
     id_etablissement INT NOT NULL REFERENCES etablissement (id),
     id_patient INT NOT NULL REFERENCES patient (id),
     daty DATE NOT NULL,
-    id_ordonnance INT NOT NULL REFERENCES ordonnance (id)
+    id_ordonnance INT NOT NULL REFERENCES ordonnance (id),
+    temperature NUMERIC,
+    bpm NUMERIC,
+    poids NUMERIC,
+    tension NUMERIC
 );

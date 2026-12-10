@@ -5,6 +5,7 @@ import org.springframework.web.context.support.SpringBeanAutowiringSupport;
 
 import annotation.controller.FrontController;
 import annotation.controller.UrlMapping;
+import dto.ConsultationDTO;
 import service.ConsultationService;
 import service.EtablissementService;
 import service.MedecinService;
@@ -49,7 +50,7 @@ public class ConsultationController {
     public ModelAndView form() {
         ModelAndView model = new ModelAndView();
         model.setView("consultation/form");
-        
+
         model.addAttribute("medecins", medecinService.getAll());
         model.addAttribute("etablissements", etablissementService.getAll());
         model.addAttribute("patients", patientService.findAll());
@@ -57,5 +58,22 @@ public class ConsultationController {
         model.addAttribute("posologies", posologieService.getAll());
 
         return model;
+    }
+
+    @UrlMapping(url = "/consultations/save", methode = "POST")
+    public String save(
+            ConsultationDTO consultationDTO,
+            Long[] medicamentIds,
+            Long[] posologieIds,
+            Long[] durees) {
+                
+        consultationDTO.setMedicamentIds(medicamentIds);
+        consultationDTO.setPosologieIds(posologieIds);
+        consultationDTO.setDurees(durees);
+        consultationDTO.afficher();
+
+        consultationService.saveTransaction(consultationDTO);
+
+        return "redirect:/consultations";
     }
 }

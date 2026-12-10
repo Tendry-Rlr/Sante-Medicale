@@ -27,6 +27,7 @@
 
             <section class="card">
                 <form action="${pageContext.request.contextPath}/consultations/save" method="post">
+                    <input id="nbLignesOrdonnance" name="nbLignesOrdonnance" type="hidden" value="1">
                     <fieldset class="form-grid">
 
                         <section id="parametre">
@@ -88,6 +89,11 @@
                                     <% } %>
                                 </select>
                             </div>
+
+                            <div class="field">
+                                <label for="daty">Daty</label>
+                                <input id="daty" type="date" name="daty">
+                            </div>
                         </section>
 
                         <section id="ordonnance">
@@ -102,7 +108,7 @@
                                 <div class="ordonnance-ligne">
                                     <div class="field">
                                         <label>Médicament
-                                            <select name="medicamentIds[]" required>
+                                            <select name="medicamentIds" required>
                                                 <option value="" selected disabled>Choisir un médicament</option>
                                                 <% for (Medicament medicament : medicaments) { %>
                                                 <option value="<%= medicament.getId() %>">
@@ -115,7 +121,7 @@
 
                                     <div class="field">
                                         <label>Posologie
-                                            <select name="posologieIds[]" required>
+                                            <select name="posologieIds" required>
                                                 <option value="" selected disabled>Choisir une posologie</option>
                                                 <% for (Posologie posologie : posologies) { %>
                                                 <option value="<%= posologie.getId() %>">
@@ -128,7 +134,7 @@
 
                                     <div class="field">
                                         <label>Durée (jours)
-                                            <input name="durees[]" type="number" min="1" step="1" required>
+                                            <input name="durees" type="number" min="1" step="1" required>
                                         </label>
                                     </div>
 
@@ -153,7 +159,7 @@
             <div class="ordonnance-ligne">
                 <div class="field">
                     <label>Médicament
-                        <select name="medicamentIds[]" required>
+                        <select name="medicamentIds" required>
                             <option value="" selected disabled>Choisir un médicament</option>
                             <% for (Medicament medicament : medicaments) { %>
                             <option value="<%= medicament.getId() %>">
@@ -166,7 +172,7 @@
 
                 <div class="field">
                     <label>Posologie
-                        <select name="posologieIds[]" required>
+                        <select name="posologieIds" required>
                             <option value="" selected disabled>Choisir une posologie</option>
                             <% for (Posologie posologie : posologies) { %>
                             <option value="<%= posologie.getId() %>">
@@ -179,7 +185,7 @@
 
                 <div class="field">
                     <label>Durée (jours)
-                        <input name="durees[]" type="number" min="1" step="1" required>
+                        <input name="durees" type="number" min="1" step="1" required>
                     </label>
                 </div>
 
@@ -190,16 +196,25 @@
         <script>
             const ordonnanceLignes = document.getElementById("ordonnanceLignes");
             const modeleOrdonnanceLigne = document.getElementById("modeleOrdonnanceLigne");
+            const nbLignesOrdonnance = document.getElementById("nbLignesOrdonnance");
+            
+            function mettreAJourNbLignes() {
+                nbLignesOrdonnance.value = ordonnanceLignes.querySelectorAll(".ordonnance-ligne").length;
+            }
             
             document.getElementById("ajouterLigne").addEventListener("click", () => {
                 ordonnanceLignes.append(modeleOrdonnanceLigne.content.cloneNode(true));
+                mettreAJourNbLignes();
             });
             
             ordonnanceLignes.addEventListener("click", (event) => {
                 if (event.target.closest(".supprimer-ligne")) {
                     event.target.closest(".ordonnance-ligne").remove();
+                    mettreAJourNbLignes();
                 }
             });
+            
+            mettreAJourNbLignes();
         </script>
     </body>
 

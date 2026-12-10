@@ -29,11 +29,8 @@ create table posologie (
 
 create table ordonnance (
     id SERIAL PRIMARY KEY,
-    id_medecin INT NOT NULL REFERENCES medecin (id),
-    id_patient INT NOT NULL REFERENCES patient (id),
-    id_medecin int
+    nom VARCHAR(100)
 );
-
 
 create table ordonnance_fille (
     id SERIAL PRIMARY KEY,

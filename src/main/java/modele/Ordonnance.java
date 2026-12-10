@@ -13,6 +13,10 @@ public class Ordonnance {
     public Ordonnance() {
     }
 
+    public Ordonnance(String nom) {
+        this.nom = nom;
+    }
+    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

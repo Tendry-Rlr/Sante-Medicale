@@ -40,6 +40,26 @@ public class Consultation {
     @JoinColumn(name = "id_ordonnance", nullable = false)
     private Ordonnance ordonnance;
 
+    @Column(name = "temperature")
+    private double temperature;
+
+    @Column(name = "tension")
+    private double tension;
+
+    @Column(name = "bpm")
+    private double bpm;
+
+    @Column(name = "poids")
+    private double poids;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public Medecin getMedecin() {
         return medecin;
     }
@@ -80,11 +100,35 @@ public class Consultation {
         this.ordonnance = ordonnance;
     }
 
-    public Long getId() {
-        return id;
+    public double getTemperature() {
+        return temperature;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setTemperature(double temperature) {
+        this.temperature = temperature;
+    }
+
+    public double getTension() {
+        return tension;
+    }
+
+    public void setTension(double tension) {
+        this.tension = tension;
+    }
+
+    public double getBpm() {
+        return bpm;
+    }
+
+    public void setBpm(double bpm) {
+        this.bpm = bpm;
+    }
+
+    public double getPoids() {
+        return poids;
+    }
+
+    public void setPoids(double poids) {
+        this.poids = poids;
     }
 }

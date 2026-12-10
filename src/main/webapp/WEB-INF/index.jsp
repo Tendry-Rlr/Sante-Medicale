@@ -10,8 +10,8 @@
 <body>
     <p>Menu</p>
     <ul>
-        <li><a href="${pageContext.request.contextPath}/patients">Liste des patient</a></li>
-        <li><a href="${pageContext.request.contextPath}/patients/form">Creer un nouveau patient</a></li>
+        <li><a href="${pageContext.request.contextPath}/patients">Patient</a></li>
+        <li><a href="${pageContext.request.contextPath}/consultations">Consultation</a></li>
     </ul>
 
 </body>

@@ -1,6 +1,9 @@
 package service;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.HttpURLConnection;
+import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeoutException;
@@ -38,9 +41,37 @@ public class PatientService {
         return this.patientRepository.findById(id).orElse(null);
     }
 
+    public String pathQrCodeByPatient(Long id) {
+        String path = sourceQRCode(id);
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) URI.create(path).toURL().openConnection();
+            connection.setRequestMethod("HEAD");
+            connection.setConnectTimeout(3000);
+            connection.setReadTimeout(3000);
+
+            int status = connection.getResponseCode();
+            if (status == HttpURLConnection.HTTP_NOT_FOUND) {
+                return "non genere";
+            }
+            if (status >= HttpURLConnection.HTTP_OK && status < HttpURLConnection.HTTP_MULT_CHOICE) {
+                return path;
+            }
+            throw new IOException("Le CDN a répondu avec le statut HTTP " + status + " pour " + path);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Impossible de vérifier le QR code auprès du CDN", e);
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
     public String sourceQRCode(Long id) {
-        // a mettre dans app.properties
-        String path = "http://localhost:77/patients/" + id + "/qrcode/" + id + "_qrcode.jpeg";
+        String cdn = PropertiesService.getProperty("cdn");
+        System.out.println(" Patient cdn : " + cdn);
+        String path = cdn + id + "/qrcode/" + id + "_qrcode.jpeg";
+        System.out.println("Path : " + path);
         return path;
     }
 

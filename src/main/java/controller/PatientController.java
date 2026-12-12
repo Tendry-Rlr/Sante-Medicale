@@ -1,6 +1,8 @@
 package controller;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.context.support.SpringBeanAutowiringSupport;
@@ -9,7 +11,9 @@ import annotation.controller.FrontController;
 import annotation.controller.UrlMapping;
 import annotation.controller.WebAPI;
 import dto.PatientDTO;
+import modele.Consultation;
 import modele.Patient;
+import service.ConsultationService;
 import service.PatientService;
 import service.PropertiesService;
 import tools.ModelAndView;
@@ -18,6 +22,9 @@ import tools.ModelAndView;
 public class PatientController {
     @Autowired
     private PatientService patientService;
+
+    @Autowired
+    private ConsultationService consultationService;
 
     public PatientController() {
         SpringBeanAutowiringSupport.processInjectionBasedOnCurrentContext(this);
@@ -76,7 +83,7 @@ public class PatientController {
         try {
             p.afficher();
             String adresse = PropertiesService.getProperty("adresse"),
-                queueName = PropertiesService.getProperty("patientQueue");
+                    queueName = PropertiesService.getProperty("patientQueue");
             System.out.println("adresse : " + adresse + ", queue : " + queueName);
 
             patientService.sendMessage(adresse, queueName, nouveau.getId().toString());
@@ -108,7 +115,14 @@ public class PatientController {
 
     @WebAPI
     @UrlMapping(url = "/api/patient")
-    public Patient apiPatientById(Long id) {
-        return this.patientService.find(id);
+    public Map<String, Object> apiPatientById(Long id) {
+        Map<String, Object> assoc = new HashMap<>();
+        List<Consultation> consultations = consultationService.findByPatient(id);
+
+        assoc.put("patient", this.patientService.find(id));
+        assoc.put("consultations", consultations);
+        assoc.put("qrcode", patientService.pathQrCodeByPatient(id));
+
+        return assoc;
     }
 }

@@ -63,4 +63,8 @@ public class ConsultationService {
         consultationRepository.save(consultation);
     }
 
+    public List<Consultation> findByPatient(Long idPatient) {
+        return this.consultationRepository.findByPatientId(idPatient);
+    }
+
 }

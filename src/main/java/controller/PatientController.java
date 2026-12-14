@@ -42,9 +42,11 @@ public class PatientController {
     public ModelAndView liste(Long id) {
         ModelAndView modele = new ModelAndView();
         if (id != null) {
+            List<Consultation> consultations = consultationService.findByPatient(id);
             modele.setView("patient-fiche");
             modele.addAttribute("patient", this.patientService.find(id));
             modele.addAttribute("qrcodeSrc", this.patientService.sourceQRCode(id));
+            modele.addAttribute("consultations", consultations);
         } else {
             modele.setView("patients");
             List<Patient> liste = patientService.findAll();

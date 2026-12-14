@@ -39,10 +39,16 @@ public class ConsultationController {
     }
 
     @UrlMapping(url = "/consultations")
-    public ModelAndView liste() {
+    public ModelAndView liste(Long id) {
         ModelAndView model = new ModelAndView();
-        model.setView("consultation/list");
-        model.addAttribute("consultations", consultationService.getAll());
+        if (id != null) {
+            model.setView("consultation/fiche");
+            model.addAttribute("consultation", consultationService.findById(id));
+        } else {
+            model.setView("consultation/list");
+            model.addAttribute("consultations", consultationService.getAll());
+        }
+
         return model;
     }
 
@@ -66,7 +72,7 @@ public class ConsultationController {
             Long[] medicamentIds,
             Long[] posologieIds,
             Long[] durees) {
-                
+
         consultationDTO.setMedicamentIds(medicamentIds);
         consultationDTO.setPosologieIds(posologieIds);
         consultationDTO.setDurees(durees);

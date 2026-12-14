@@ -3,9 +3,9 @@ package service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import dto.ConsultationDTO;
-import jakarta.transaction.Transactional;
 import modele.Consultation;
 import modele.Ordonnance;
 import repository.ConsultationRepository;
@@ -67,4 +67,8 @@ public class ConsultationService {
         return this.consultationRepository.findByPatientId(idPatient);
     }
 
+    @Transactional(readOnly = true)
+    public Consultation findById(Long id) {
+        return this.consultationRepository.findByIdWithOrdonnanceLignes(id).orElse(null);
+    }
 }
